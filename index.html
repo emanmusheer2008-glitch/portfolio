@@ -391,7 +391,7 @@ img,canvas{display:block;max-width:100%}
  <div class="grid4"><i></i><i></i><i></i><i></i></div>
  <div class="whyword">WHY</div>
  <div class="ctr tl" data-to="910"><b>0</b><span>official records</span></div>
- <div class="ctr tr" data-to="0.972" data-dec="3"><b>0</b><span>ROC-AUC, unseen year</span></div>
+ <div class="ctr tr" data-to="0.950" data-dec="3"><b>0</b><span>ROC-AUC, held-out test</span></div>
  <div class="ctr bl" data-to="5"><b>0</b><span>projects shipped</span></div>
  <div class="ctr br" data-to="2"><b>0</b><span>years of client work</span></div>
  <div class="doorwrap">
@@ -580,7 +580,7 @@ const PROJECTS = [
   tech:'Python · scikit-learn · Random Forest · 60 engineered features · FastAPI',
   beats:['Distribution networks lose a large share of treated water through leaks nobody can see, often for weeks, because the signal is buried in thousands of ordinary pressure readings.',
          'A Random Forest over 60 engineered hydraulic features from 119 SCADA sensors, trained on a strictly chronological split so no future reading ever reaches the model.',
-         '0.950 ROC-AUC on the held-out period, then 0.972 across a full year withheld from every stage. Precision 94.2% at recall 38.2%, and both numbers are on the tool itself.']},
+         '0.950 ROC-AUC on the held-out test period, at 94.2% precision and 38.2% recall. The recall is the honest half: it catches the start of an episode and then drops, and the tool says so.']},
  {kind:'Research retrieval · team of four', name:'OrbitFlame', hook:'Finding the right run instead of reading the archive.',
   url:'github.com/emanmusheer2008-glitch', mock:'orbit-rec',
   git:'https://github.com/emanmusheer2008-glitch',
@@ -600,7 +600,7 @@ const JOURNEY = [
 ];
 
 const ACH = [
- {n:0.972, d:3, cap:'ROC-AUC on a year the model had never seen', sub:'WaterGuard · BattLeDIM L-Town benchmark'},
+ {n:0.950, d:3, cap:'ROC-AUC on the held-out test period', sub:'WaterGuard · BattLeDIM L-Town benchmark'},
  {n:910,   d:0, cap:'official service records indexed',           sub:'Dalil AI · 11 Saudi government domains'},
  {n:7,     d:0, suf:'M', cap:'forecasts submitted and validated', sub:'IEEE Big Data Traffic Flow Bench · Kaggle'},
  {n:4,     d:0, cap:'person team led through a NASA challenge',   sub:'Space Apps 2026 · OrbitFlame AI'},
