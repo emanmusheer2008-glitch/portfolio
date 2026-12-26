@@ -123,7 +123,7 @@ img,canvas{display:block;max-width:100%}
 /* ---------- 3 about ---------- */
 #about{background:#EAF1FA;color:var(--black);padding:120px 0 130px}
 .abg{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:66px;align-items:center}
-@media(max-width:900px){.abg{grid-template-columns:1fr;gap:34px}}
+@media(max-width:900px){.abg{grid-template-columns:minmax(0,1fr);gap:34px}}
 .abarch{border-radius:50% 50% 14px 14px/38% 38% 14px 14px;overflow:hidden;background:var(--b3);
  aspect-ratio:3/4;display:grid;place-items:end center;position:relative}
 .abarch img{width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -168,7 +168,7 @@ img,canvas{display:block;max-width:100%}
 .wfull{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
  border-bottom:1px solid rgba(244,244,242,.3);padding-bottom:3px}
 .wfull:hover{color:var(--b1);border-color:var(--b1)}
-@media(max-width:760px){.sktop{grid-template-columns:1fr}.sktop .skhint{grid-column:1;text-align:left;padding-bottom:0;margin-top:10px}.reel{height:34vh}.film{width:86vw;margin-left:-43vw}}
+@media(max-width:760px){.sktop{grid-template-columns:minmax(0,1fr)}.sktop .skhint{grid-column:1;text-align:left;padding-bottom:0;margin-top:10px}.reel{height:34vh}.film{width:86vw;margin-left:-43vw}}
 
 .pnl{width:100%;height:100%;background:#0E1016;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .plist{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
@@ -227,7 +227,7 @@ img,canvas{display:block;max-width:100%}
 .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
 .ccount{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dim)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;align-items:center}
-@media(max-width:980px){.cgrid{grid-template-columns:1fr;gap:26px}.cmock{display:none}}
+@media(max-width:980px){.cgrid{grid-template-columns:minmax(0,1fr);gap:26px}.cmock{display:none}}
 .ckind{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--b1)}
 .cname{font-size:clamp(40px,6.4vw,82px);line-height:.98;margin-top:10px;
  background:linear-gradient(94deg,#fff 18%,var(--b3) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -292,7 +292,7 @@ img,canvas{display:block;max-width:100%}
 #journey .lab{color:rgba(7,8,12,.6)} #journey .lab:before{background:var(--black)}
 .jg{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
  align-items:center;gap:40px;max-width:var(--max);margin:0 auto;padding:0 32px;left:0;right:0}
-@media(max-width:940px){.jg{grid-template-columns:1fr;gap:18px;padding-top:12vh;align-content:center}}
+@media(max-width:940px){.jg{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12vh;align-content:center}}
 .dial{position:relative;width:min(440px,74vw);aspect-ratio:1;margin:0 auto}
 .dial svg{width:100%;height:100%;overflow:visible}
 .dyear{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ser);
@@ -309,7 +309,7 @@ img,canvas{display:block;max-width:100%}
 #recog{height:84svh;position:relative;overflow:hidden;background:var(--black)}
 .rg{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
  align-items:center;gap:56px;max-width:var(--max);margin:0 auto;padding:0 32px;left:0;right:0}
-@media(max-width:940px){.rg{grid-template-columns:1fr;gap:26px;align-content:center;padding-top:14vh}}
+@media(max-width:940px){.rg{grid-template-columns:minmax(0,1fr);gap:26px;align-content:center;padding-top:14vh}}
 .rnum{font-family:var(--ser);font-size:min(23vh,168px);line-height:1.04;padding-top:.06em;overflow:visible;font-variant-numeric:tabular-nums;
  background:linear-gradient(96deg,#fff 20%,var(--b3) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rcap{font-family:var(--ser);font-size:clamp(20px,2.6vw,28px);margin-top:10px}
@@ -343,6 +343,58 @@ img,canvas{display:block;max-width:100%}
  color:var(--black);border-radius:999px;padding:10px 22px;font-size:13.5px;opacity:0;
  pointer-events:none;z-index:100;transition:.35s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* ---------- phones only: desktop above 760px is untouched ---------- */
+@media(max-width:760px){
+ .wrap,.cwrap,.sktop,.jg,.rg{padding-left:20px;padding-right:20px}
+
+ /* hero */
+ .htitle{font-size:clamp(34px,11vw,52px)}
+
+ /* why: the word was overflowing and the arch was a letterbox */
+ .whyword{font-size:27vw;-webkit-text-stroke-width:1px}
+ .arch{width:min(430px,88vw);height:min(470px,49svh);
+  border-radius:min(215px,44vw) min(215px,44vw) 14px 14px}
+ .leaf.l{border-radius:min(215px,44vw) 0 0 14px}
+ .leaf.r{border-radius:0 min(215px,44vw) 14px 0}
+ .archin{padding:26px 20px;gap:9px}
+ .archin h2{font-size:24px}
+ .archin p{font-size:14px;max-width:26ch}
+ .archin .sig{font-size:29px}
+ .ctr b{font-size:23px}
+ .ctr span{font-size:8px;letter-spacing:.1em;margin-top:4px}
+ .ctr.tl,.ctr.tr{top:10.5%} .ctr.bl,.ctr.br{bottom:11%}
+ .ctr.tl,.ctr.bl{left:4%} .ctr.tr,.ctr.br{right:4%}
+ .hint{bottom:2.5%;font-size:9px}
+
+ /* core projects: the mock was hidden entirely on phones */
+ .cgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .cwrap>*,.cgrid>*,.jg>*,.rg>*,.abg>*{min-width:0}
+ .ctech,.wurl,.chook{overflow-wrap:anywhere}
+ .win{max-width:100%}
+ .cmock{display:block;order:2}
+ .cgrid>div:first-child{order:1}
+ .cmock:after{display:none}
+ .wbody{height:min(200px,24svh)}
+ .cname{font-size:34px}
+ .chook{font-size:14px}
+ .beat p{font-size:14px}
+ .ctech{font-size:10px}
+ .ctabs{gap:14px;margin-top:18px}
+ .chead{margin-bottom:14px}
+
+ /* skills + journey + recognition breathing room */
+ .sktop{top:6%}
+ .sktop h2{font-size:clamp(26px,8.5vw,40px)}
+ .jg,.rg{padding-top:9svh}
+ .dial{max-width:62vw;margin:0 auto}
+ .rnum{font-size:clamp(54px,20vw,96px)}
+
+ /* reel caption */
+ .wtitle{font-size:22px}
+ .wline{font-size:14px}
+}
 
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition-duration:.001s!important}
@@ -552,6 +604,7 @@ img,canvas{display:block;max-width:100%}
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MOB = matchMedia('(max-width:760px)').matches;
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -723,7 +776,7 @@ ScrollTrigger.create({start:40, onUpdate:s=>bar.classList.toggle('on', s.scroll(
   if(RM) return;
   const arch=$('#arch'), L=$('#leafL'), R=$('#leafR'), inner=$('#archin');
   gsap.set([L,R],{rotateY:0,opacity:0});
-  const tl=gsap.timeline({scrollTrigger:{trigger:'#why',start:'top top',end:'+=560%',
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#why',start:'top top',end:'+='+(MOB?340:560)+'%',
     pin:true, scrub:.8}});
   // the word WHY is read on its own first; only then does the door form and open
   gsap.set(arch,{width:'min(430px,78vw)',height:'min(560px,70vh)',
@@ -815,7 +868,7 @@ function panelHTML(kind){
   const rv=[].slice.call(reel.querySelectorAll('video'));
   ScrollTrigger.create({trigger:'#work',start:'top 90%',end:'bottom 10%',
     onToggle:s=>rv.forEach(v=>s.isActive?v.play().catch(()=>{}):v.pause())});
-  ScrollTrigger.create({trigger:'#work',start:'top top',end:'+='+(N*110)+'%',pin:true,scrub:.7,
+  ScrollTrigger.create({trigger:'#work',start:'top top',end:'+='+(N*(MOB?70:110))+'%',pin:true,scrub:.7,
     onUpdate:s=>{
       st.v=s.progress*(N-1);
       films.forEach((f,i)=>gsap.set(f,place(i-st.v)));
@@ -902,7 +955,7 @@ function panelHTML(kind){
   show(0); beat(0);
   if(RM){ beats.forEach(b=>gsap.set(b,{opacity:1,position:'relative',marginBottom:'16px'})); return; }
   const steps=PROJECTS.length*3;
-  ScrollTrigger.create({trigger:'#core',start:'top top',end:'+='+(steps*55)+'%',pin:true,scrub:.6,
+  ScrollTrigger.create({trigger:'#core',start:'top top',end:'+='+(steps*(MOB?36:55))+'%',pin:true,scrub:.6,
     onUpdate:s=>{
       const k=Math.min(steps-1,Math.floor(s.progress*steps));
       show(Math.floor(k/3)); beat(k%3);
@@ -1041,7 +1094,7 @@ function panelHTML(kind){
   gsap.set(items[0],{opacity:1});
   if(RM){ items.forEach(i=>gsap.set(i,{opacity:1,position:'relative',marginBottom:'22px'})); return; }
   const C=2*Math.PI*160;
-  ScrollTrigger.create({trigger:'#journey',start:'top top',end:'+='+(JOURNEY.length*58)+'%',pin:true,scrub:.6,
+  ScrollTrigger.create({trigger:'#journey',start:'top top',end:'+='+(JOURNEY.length*(MOB?38:58))+'%',pin:true,scrub:.6,
     onUpdate:s=>{
       const k=Math.max(0,Math.min(JOURNEY.length-1,Math.floor(s.progress*JOURNEY.length)));
       const frac=(JOURNEY[k].y-Y0)/span + (k/JOURNEY.length)*0.08;
@@ -1074,7 +1127,7 @@ function panelHTML(kind){
   }
   ach(0);
   if(RM){ rows.forEach(r=>gsap.set(r,{opacity:1})); return; }
-  ScrollTrigger.create({trigger:'#recog',start:'top top',end:'+='+(ACH.length*34)+'%',pin:true,scrub:.6,
+  ScrollTrigger.create({trigger:'#recog',start:'top top',end:'+='+(ACH.length*(MOB?24:34))+'%',pin:true,scrub:.6,
     onUpdate:s=>{
       const k=Math.min(ACH.length-1,Math.floor(s.progress*ACH.length));
       if(k!==recog.k){ recog.k=k; ach(k); }
